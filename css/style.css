@@ -22,6 +22,86 @@ html {
   scroll-behavior: smooth;
 }
 
+/* ==========================================================================
+   3-SECOND ENTRY SPLASH PRELOADER ("A" Monogram)
+   ========================================================================== */
+.gallery-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: #141414;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.65s ease, visibility 0.65s ease;
+}
+
+.gallery-preloader--hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader-svg {
+  width: 126px;
+  height: 126px;
+  display: block;
+}
+
+.draw-ring {
+  stroke-dasharray: 330;
+  stroke-dashoffset: 330;
+  animation: drawStroke 2.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.draw-a-left {
+  stroke-dasharray: 80;
+  stroke-dashoffset: 80;
+  animation: drawStroke 0.95s ease-out 0.2s forwards;
+}
+
+.draw-a-right {
+  stroke-dasharray: 80;
+  stroke-dashoffset: 80;
+  animation: drawStroke 0.95s ease-out 0.95s forwards;
+}
+
+.draw-a-bar {
+  stroke-dasharray: 45;
+  stroke-dashoffset: 45;
+  animation: drawStroke 0.65s ease-out 1.75s forwards;
+}
+
+.draw-a-serif-l,
+.draw-a-serif-r {
+  stroke-dasharray: 20;
+  stroke-dashoffset: 20;
+  animation: drawStroke 0.45s ease-out 2.2s forwards;
+}
+
+.preloader-brand-name {
+  margin-top: 1.25rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: #e9d5b5;
+  opacity: 0;
+  animation: fadeBrandIn 0.8s ease 1.4s forwards;
+}
+
+@keyframes drawStroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fadeBrandIn {
+  to {
+    opacity: 1;
+  }
+}
+
 body {
   font-family: var(--font-sans);
   background-color: var(--bg-alabaster);

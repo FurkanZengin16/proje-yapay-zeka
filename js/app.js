@@ -816,9 +816,25 @@
   }
 
   // ------------------------------------------------------------------------
+  // 3-Second Entry Splash Preloader ("A" Monogram)
+  // ------------------------------------------------------------------------
+  function initPreloader() {
+    const preloader = document.getElementById('galleryPreloader');
+    if (!preloader) return;
+
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => {
+      preloader.classList.add('gallery-preloader--hide');
+      document.body.style.overflow = '';
+      setTimeout(() => preloader.remove(), 700);
+    }, 3000);
+  }
+
+  // ------------------------------------------------------------------------
   // Boot
   // ------------------------------------------------------------------------
   document.addEventListener('DOMContentLoaded', () => {
+    initPreloader();
     initHeaderScroll();
     initNewsCarousel();
     renderHomeSlider();
